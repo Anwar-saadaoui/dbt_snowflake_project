@@ -1,0 +1,24 @@
+version: 2
+
+models:
+  - name: silver_bookings
+    description: "Cleaned and typed OLA bookings"
+    columns:
+      - name: booking_id
+        tests: [not_null, unique]
+      - name: booking_status
+        tests:
+          - accepted_values:
+              values: ['Incomplete', 'Cancelled by Driver', 'Completed', 'Cancelled by Customer', 'No Driver Found']
+      - name: booking_value
+        tests:
+          - not_null:
+              config:
+                severity: warn
+      - name: driver_rating
+        tests:
+          - dbt_utils.accepted_range:
+              min_value: 0
+              max_value: 5
+              config:
+                severity: warn

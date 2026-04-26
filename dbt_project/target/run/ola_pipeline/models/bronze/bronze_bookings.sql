@@ -1,0 +1,35 @@
+
+  create or replace   view OLA_DB.BRONZE_BRONZE.bronze_bookings
+  
+   as (
+    -- BRONZE: expose raw table as a view, zero transformation
+-- Just a clean reference point on top of what Python loaded
+
+
+
+SELECT
+    DATE,
+    TIME,
+    BOOKING_ID,
+    BOOKING_STATUS,
+    CUSTOMER_ID,
+    VEHICLE_TYPE,
+    PICKUP_LOCATION,
+    DROP_LOCATION,
+    AVG_VTAT,
+    AVG_CTAT,
+    CANCELLED_RIDES_BY_CUSTOMER,
+    REASON_FOR_CANCELLING_BY_CUSTOMER,
+    CANCELLED_RIDES_BY_DRIVER,
+    DRIVER_CANCELLATION_REASON,
+    INCOMPLETE_RIDES,
+    INCOMPLETE_RIDES_REASON,
+    BOOKING_VALUE,
+    RIDE_DISTANCE,
+    DRIVER_RATINGS,
+    CUSTOMER_RATING,
+    PAYMENT_METHOD,
+    _LOADED_AT
+FROM OLA_DB.BRONZE.RAW_BOOKINGS
+  );
+

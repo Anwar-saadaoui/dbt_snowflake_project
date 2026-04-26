@@ -1,0 +1,45 @@
+version: 2
+
+models:
+  - name: fact_bookings
+    description: "Central fact table — one row per booking"
+    columns:
+      - name: fact_id
+        tests: [not_null, unique]
+      - name: booking_id
+        tests: [not_null, unique]
+      - name: booking_value
+        tests:
+          - not_null:
+              config:
+                severity: warn
+
+  - name: dim_date
+    columns:
+      - name: date_id
+        tests: [not_null, unique]
+
+  - name: dim_customer
+    columns:
+      - name: customer_id
+        tests: [not_null, unique]
+
+  - name: dim_vehicle
+    columns:
+      - name: vehicle_type_id
+        tests: [not_null, unique]
+
+  - name: dim_location
+    columns:
+      - name: location_name
+        tests: [not_null]
+
+  - name: dim_payment
+    columns:
+      - name: payment_method_id
+        tests: [not_null, unique]
+
+  - name: dim_cancellation_reason
+    columns:
+      - name: cancel_reason_id
+        tests: [not_null, unique]

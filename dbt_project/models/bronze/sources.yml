@@ -1,0 +1,12 @@
+version: 2
+
+sources:
+  - name: bronze
+    database: OLA_DB
+    schema: BRONZE
+    tables:
+      - name: RAW_BOOKINGS
+        description: "Raw OLA bookings loaded from CSV — no transformations"
+        columns:
+          - name: BOOKING_ID
+            tests: [not_null]
